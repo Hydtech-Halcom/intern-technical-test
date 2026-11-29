@@ -42,6 +42,10 @@ next-env.d.ts
 
 # local dev / interviewer tooling (tidak untuk repo kandidat)
 dev.log
+dev.db
+dev.db-shm
+dev.db-wal
 *.local.*
+.run-acceptance.mjs
 interviewer-*.mjs
 scratch-*.test.mjs
