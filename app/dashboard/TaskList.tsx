@@ -4,8 +4,6 @@ import { useState } from "react";
 import { bulkMarkDoneAction } from "@/lib/actions";
 import type { Task } from "@/lib/types";
 
-// Placeholder bulk action: checkbox & tombol sudah ada, tapi state selection
-// belum terhubung dan server action belum mengubah data.
 export default function TaskList({ tasks }: { tasks: Task[] }) {
   const [selected, setSelected] = useState<string[]>([]);
 

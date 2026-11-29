@@ -3,8 +3,6 @@ import { randomUUID } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
 import type { Task, TaskStatus } from "./types";
 
-// ponytail: SQLite builtin Node (node:sqlite), tanpa dependency dan tanpa setup.
-// Upgrade: ganti ke better-sqlite3/Prisma kalau butuh migrasi atau Postgres.
 const DB_FILE = process.env.DB_FILE ?? "dev.db";
 
 type UserRow = {
@@ -14,7 +12,6 @@ type UserRow = {
   passwordHash: string;
 };
 
-// Global supaya koneksi tidak dobel saat dev server me-reload modul.
 const g = globalThis as unknown as { __sqlite?: DatabaseSync };
 const sqlite = (g.__sqlite ??= new DatabaseSync(DB_FILE));
 
@@ -84,7 +81,6 @@ export async function initDb(): Promise<void> {
   }
 }
 
-// ---------- users ----------
 
 export async function getUserByEmail(email: string): Promise<UserRow | undefined> {
   const row = sqlite.prepare("SELECT * FROM users WHERE email = ?").get(email.toLowerCase());
@@ -96,7 +92,6 @@ export async function getUserById(id: string): Promise<UserRow | undefined> {
   return row ? rowToUser(row as Record<string, unknown>) : undefined;
 }
 
-// ---------- tasks ----------
 
 export async function listTasksByUser(
   userId: string,
@@ -142,8 +137,6 @@ export async function createTask(
   return task;
 }
 
-// ponytail: sengaja HANYA by id (tanpa userId). Ini bagian bug yang harus
-// ditemukan peserta; tambahkan parameter userId saat mengerjakan Task 1.
 export async function updateTask(
   taskId: string,
   patch: { title?: string; description?: string; status?: TaskStatus },

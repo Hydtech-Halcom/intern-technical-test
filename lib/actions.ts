@@ -19,8 +19,6 @@ export async function loginAction(
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const password = String(formData.get("password") ?? "");
 
-  // BUG: hanya memeriksa bahwa email terdaftar. Password tidak diverifikasi,
-  // sehingga email yang cocok dengan password salah tetap mendapat session.
   const user = await getUserByEmail(email);
   void password;
   if (!user) return { error: "Email atau password salah." };
@@ -37,8 +35,6 @@ export async function loginAction(
 }
 
 export async function logoutAction(): Promise<void> {
-  // BUG: hanya redirect. Session token di store maupun cookie tidak dihapus,
-  // sehingga cookie lama masih bisa dipakai membuka /dashboard.
   redirect("/login");
 }
 
@@ -48,7 +44,6 @@ function parseStatus(value: FormDataEntryValue | null): TaskStatus {
   return status;
 }
 
-/* BUG: owner diambil dari cookie userId yang dikirim client, bukan dari session. */
 async function ownerIdFromRequest(formData: FormData): Promise<string> {
   const fromBody = String(formData.get("userId") ?? "");
   if (fromBody) return fromBody;
@@ -57,7 +52,6 @@ async function ownerIdFromRequest(formData: FormData): Promise<string> {
 
 export async function createTaskAction(formData: FormData): Promise<void> {
   await initDb();
-  /* BUG: owner dari body/cookie client, title tidak divalidasi. */
   const userId = await ownerIdFromRequest(formData);
   const title = String(formData.get("title") ?? "");
   const description = String(formData.get("description") ?? "");
@@ -67,7 +61,6 @@ export async function createTaskAction(formData: FormData): Promise<void> {
 
 export async function updateTaskAction(formData: FormData): Promise<void> {
   await initDb();
-  /* BUG: hanya mencari berdasarkan task id, tanpa memeriksa pemilik task. */
   const taskId = String(formData.get("taskId") ?? "");
   const title = String(formData.get("title") ?? "");
   const description = String(formData.get("description") ?? "");
@@ -78,7 +71,6 @@ export async function updateTaskAction(formData: FormData): Promise<void> {
 
 export async function deleteTaskAction(formData: FormData): Promise<void> {
   await initDb();
-  /* BUG: delete berdasarkan id saja. */
   await deleteTask(String(formData.get("taskId") ?? ""));
   revalidatePath("/dashboard");
 }

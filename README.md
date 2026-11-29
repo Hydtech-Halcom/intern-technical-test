@@ -36,7 +36,7 @@ Seed dijalankan otomatis pada request pertama ke login/dashboard/API. Hapus `dev
 
 ## Catatan untuk peserta
 
-- Aplikasi **sengaja mengandung bug** pada login/logout, ownership CRUD, hydration, pencarian, dan bulk action. Jangan mengasumsikan perilaku yang ada sudah benar.
-- Komentar `BUG:` menandai titik masalah utama. Tidak semua masalah diberi komentar — baca juga alur autentikasi dan query data.
+- Kerjakan sesuai brief dari interviewer. Jangan mengasumsikan perilaku yang ada sudah benar.
+- Kode sengaja ditulis tanpa komentar penunjuk; baca langsung alur autentikasi, otorisasi data, dan komponen UI untuk menemukan masalahnya.
 - Helper password dan session sudah tersedia; fokus pada flow dan keamanan, bukan membuat auth framework dari nol.
 - Proxy hanya pemeriksaan awal rute; kontrol sesungguhnya harus ada di Server Action / Route Handler / data-access.

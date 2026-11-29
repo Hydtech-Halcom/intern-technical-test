@@ -10,8 +10,6 @@ import TaskSearch from "./TaskSearch";
 export default async function DashboardPage() {
   await initDb();
 
-  // BUG: halaman tidak mewajibkan session. Tanpa cookie valid, user fallback
-  // tetap dipakai sehingga dashboard dan task orang lain bisa diakses.
   const user = (await getCurrentUser()) ?? { id: "user-a", name: "Guest", email: "" };
   const tasks = await listTasksByUser(user.id);
 

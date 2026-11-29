@@ -13,8 +13,6 @@ export async function GET(request: Request) {
     : undefined;
 
   const user = await getCurrentUser();
-  // BUG: tanpa session, endpoint memakai user fallback dan mengembalikan task-nya
-  // ke siapa pun yang memanggil API ini.
   const ownerId = user?.id ?? "user-a";
 
   const tasks = await listTasksByUser(ownerId, { q, status });

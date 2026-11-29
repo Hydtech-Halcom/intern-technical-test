@@ -4,8 +4,6 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { TASK_STATUSES } from "@/lib/types";
 
-// Pencarian versi lama: request dikirim setiap kali pengguna mengetik dan
-// tidak disimpan di URL.
 export default function TaskSearch({
   initialQ,
   initialStatus,
@@ -33,7 +31,6 @@ export default function TaskSearch({
     return () => controller.abort();
   }, [q, status]);
 
-  // Router hanya dipakai untuk refresh manual supaya halaman terasa interaktif.
   const refresh = () => router.refresh();
 
   return (
