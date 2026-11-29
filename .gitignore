@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local dev / interviewer tooling (tidak untuk repo kandidat)
+dev.log
+*.local.*
+interviewer-*.mjs
+scratch-*.test.mjs
